@@ -28,7 +28,7 @@ jobs:
         run: |
           pip3 install --user Cython==0.29.36
           pip3 install --user "buildozer==1.5.0"
-          pip3 install --user "python-for-android @ git+https://github.com/kivy/python-for-android.git@2024.01.21"
+          pip3 install --user "python-for-android==2024.1.21"
 
       - name: Build with buildozer (verbose)
         run: |
