@@ -29,6 +29,8 @@ jobs:
           echo "ANDROIDNDK=/usr/local/lib/android/sdk/ndk/27.3.13750724" >> $GITHUB_ENV
           echo "ANDROIDAPI=33" >> $GITHUB_ENV
           echo "ANDROIDMINAPI=24" >> $GITHUB_ENV
+          BUILD_TOOLS_DIR=$(ls -d /usr/local/lib/android/sdk/build-tools/*/ | sort -V | tail -1)
+          echo "$BUILD_TOOLS_DIR" >> $GITHUB_PATH
 
       - name: Install buildozer and Cython
         run: pip install buildozer==1.5.0 cython==0.29.36
