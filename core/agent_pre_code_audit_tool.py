@@ -1,0 +1,365 @@
+
+try:
+    from .brain import AstraBrain
+    from .memory_store import AstraMemory
+    from .task_manager import AstraTasks
+    from .executor import AstraExecutor
+    from .task_planner import AstraPlanner
+    from .tool_registry import AstraToolRegistry
+    from .dynamic_tool_selector import AstraDynamicToolSelector
+    from .multi_tool_planner import AstraMultiToolPlanner
+    from .research_engine import AstraResearchEngine
+    from .hypothesis_engine import AstraHypothesisEngine
+    from .self_correction_engine import AstraSelfCorrectionEngine
+    from .automated_testing_engine import AstraAutomatedTestingEngine
+    from .verification_engine import AstraVerificationEngine
+except ImportError:
+    from brain import AstraBrain
+    from memory_store import AstraMemory
+    from task_manager import AstraTasks
+    from executor import AstraExecutor
+    from task_planner import AstraPlanner
+    from tool_registry import AstraToolRegistry
+    from dynamic_tool_selector import AstraDynamicToolSelector
+    from multi_tool_planner import AstraMultiToolPlanner
+    from research_engine import AstraResearchEngine
+    from hypothesis_engine import AstraHypothesisEngine
+    from self_correction_engine import AstraSelfCorrectionEngine
+    from automated_testing_engine import AstraAutomatedTestingEngine
+    from verification_engine import AstraVerificationEngine
+
+
+class ASTRA:
+
+    def __init__(self):
+        print("Initializing ASTRA...")
+
+        self.brain = AstraBrain()
+        self.memory = AstraMemory()
+        self.tasks = AstraTasks()
+        self.planner = AstraPlanner(
+            self.brain, self.tasks, self.memory
+        )
+        self.executor = AstraExecutor(self.tasks)
+
+        self.registry = AstraToolRegistry()
+        self.tool_selector = AstraDynamicToolSelector()
+        self.multi_tool_planner = AstraMultiToolPlanner(self.tool_selector)
+        self.research = AstraResearchEngine()
+        self.hypotheses = AstraHypothesisEngine()
+        self.self_correction = AstraSelfCorrectionEngine()
+        self.testing = AstraAutomatedTestingEngine()
+        self.verification = AstraVerificationEngine()
+        self.last_result = None
+
+        self.register_tools()
+
+        print("ASTRA is ready.")
+
+    def register_tools(self):
+        self.registry.register(
+            "demo",
+            "Harmless test tool",
+            lambda args: "ASTRA Tool Registry is working."
+        )
+
+    def handle(self, message):
+        text = message.strip()
+        lower = text.lower()
+
+        if lower.startswith("select tool "):
+            objective = text[len("select tool "):].strip()
+
+            if not objective:
+                return "Use: select tool <objective>"
+
+            result = self.tool_selector.select(
+                objective, self.registry.list_tools()
+            )
+            return str(result)
+
+        if lower.startswith("plan tools "):
+            objective = text[len("plan tools "):].strip()
+
+            if not objective:
+                return "Use: plan tools <objective>"
+
+            result = self.multi_tool_planner.create_plan(
+                objective, self.registry.list_tools()
+            )
+            return str(result)
+
+        if lower == "tools":
+            tools = self.registry.list_tools()
+            if not tools:
+                return "No tools registered."
+
+            return "\n".join(
+                f"{t['name']} - {t['description']} "
+                f"[Approval: {t['requires_approval']}]"
+                for t in tools
+            )
+
+        if lower.startswith("tool "):
+            name = text[5:].strip()
+            if not name:
+                return "Use tool <name>."
+
+            result = self.registry.execute(name)
+
+            if result["status"] == "approval_required":
+                return f"Approval required. Type: confirm {name}"
+
+            return str(result)
+
+        if lower.startswith("confirm "):
+            name = text[8:].strip()
+            if not name:
+                return "Use confirm <name>."
+
+            result = self.registry.execute(
+                name, approved=True
+            )
+            return str(result)
+
+        if lower.startswith("remember "):
+            content = text[9:].strip()
+            if not content:
+                return "What should I remember?"
+            return self.memory.remember(content)
+
+        if lower == "memories":
+            rows = self.memory.recall()
+            if not rows:
+                return "No memories saved yet."
+
+            return "\n".join(
+                f"{row[0]}. {row[1]}" for row in rows
+            )
+
+        if lower.startswith("task "):
+            title = text[5:].strip()
+            if not title:
+                return "Please provide a task."
+
+            task_id = self.tasks.add(title)
+            return f"Task #{task_id} added."
+
+        if lower == "tasks":
+            rows = self.tasks.list_tasks()
+            if not rows:
+                return "No tasks found."
+
+            return "\n".join(
+                f"#{r[0]} [{r[2]}] {r[1]}"
+                for r in rows
+            )
+
+        if lower.startswith("execute "):
+            title = text[8:].strip()
+            if not title:
+                return "Please provide a task title."
+
+            task_id = self.tasks.add(title)
+            return (
+                "Task created. Execution not performed. "
+                f"Task ID: {task_id}"
+            )
+
+        if lower.startswith("run "):
+            parts = text.split(maxsplit=1)
+            if len(parts) != 2 or not parts[1].isdigit():
+                return "Use run <task_id>."
+
+            self.last_result = self.executor.execute(
+                int(parts[1])
+            )
+            return self.last_result["message"]
+
+        if lower == "verify":
+            if self.last_result is None:
+                return "No recent executor result to verify."
+
+            result = self.verification.verify_task_result(
+                self.last_result
+            )
+            return (
+                f"Verification: {result['status'].upper()}\n"
+                f"Reason: {result['reason']}"
+            )
+
+        if lower.startswith("approve ") or lower.startswith("reject "):
+            parts = text.split(maxsplit=1)
+            if len(parts) != 2 or not parts[1].isdigit():
+                return "Use approve <task_id> or reject <task_id>."
+
+            task_id = int(parts[1])
+            task = next(
+                (r for r in self.tasks.list_tasks() if r[0] == task_id),
+                None
+            )
+
+            if task is None:
+                return "Task not found."
+
+            if task[2] != "pending":
+                return "Only pending tasks can be approved or rejected."
+
+            status = (
+                "approved"
+                if lower.startswith("approve ")
+                else "rejected"
+            )
+            self.tasks.update_status(task_id, status)
+
+            return f"Task #{task_id} {status}. No action executed."
+
+
+        if lower.startswith("test create "):
+            payload = text[len("test create "):]
+            parts = payload.split("|", 1)
+            if len(parts) != 2:
+                return "Use test create <name> | <expected>"
+            name, expected = map(str.strip, parts)
+            return str(self.testing.create_test(name, expected))
+
+        if lower.startswith("test run "):
+            payload = text[len("test run "):]
+            parts = payload.split("|", 1)
+            if len(parts) != 2:
+                return "Use test run <test_id> | <actual>"
+            test_id, actual = map(str.strip, parts)
+            return str(self.testing.run_test(test_id, actual))
+
+        if lower == "test report":
+            return str(self.testing.report())
+
+        if lower.startswith("diagnose "):
+            error = text[len("diagnose "):].strip()
+            analysis = self.self_correction.analyze_error(error)
+            return str(analysis)
+
+        if lower.startswith("recovery plan "):
+            error = text[len("recovery plan "):].strip()
+            analysis = self.self_correction.analyze_error(error)
+            return str(self.self_correction.create_recovery_plan(analysis))
+
+        if lower == "correction report":
+            return str(self.self_correction.report())
+
+        if lower.startswith("hypothesis create "):
+            payload = text[len("hypothesis create "):]
+            if "|" not in payload:
+                return "Use hypothesis create <research_id> | <hypothesis>"
+            research_id, hypothesis = map(str.strip, payload.split("|", 1))
+            return str(self.hypotheses.create(research_id, hypothesis))
+
+        if lower.startswith("hypothesis list "):
+            research_id = text[len("hypothesis list "):].strip()
+            records = self.hypotheses.list_hypotheses(research_id)
+            if not records:
+                return "No hypotheses found."
+            return "\n".join(
+                f"{r['id']} [{r['status']}] {r['hypothesis']}"
+                for r in records
+            )
+
+        if lower.startswith("hypothesis evidence "):
+            payload = text[len("hypothesis evidence "):]
+            if "|" not in payload:
+                return "Use hypothesis evidence <id> | <evidence>"
+            hypothesis_id, evidence = map(str.strip, payload.split("|", 1))
+            return str(self.hypotheses.add_evidence(hypothesis_id, evidence))
+
+        if lower.startswith("hypothesis status "):
+            payload = text[len("hypothesis status "):]
+            if "|" not in payload:
+                return "Use hypothesis status <id> | <status>"
+            hypothesis_id, status = map(str.strip, payload.split("|", 1))
+            return str(self.hypotheses.update_status(hypothesis_id, status.lower()))
+
+        if lower.startswith("research create "):
+            objective = text[len("research create "):].strip()
+            result = self.research.create_research(objective)
+            if result["status"] == "error":
+                return result["message"]
+            return f"Research created. ID: {result['id']}"
+
+        if lower.startswith("research report "):
+            research_id = text[len("research report "):].strip()
+            return self.research.report(research_id)
+
+        if lower.startswith("research question "):
+            payload = text[len("research question "):]
+            if "|" not in payload:
+                return "Use research question <id> | <question>"
+            research_id, question = map(str.strip, payload.split("|", 1))
+            return str(self.research.add_question(research_id, question))
+
+        if lower.startswith("research hypothesis "):
+            payload = text[len("research hypothesis "):]
+            if "|" not in payload:
+                return "Use research hypothesis <id> | <hypothesis>"
+            research_id, hypothesis = map(str.strip, payload.split("|", 1))
+            return str(self.research.add_hypothesis(research_id, hypothesis))
+
+        if lower.startswith("research finding "):
+            payload = text[len("research finding "):]
+            if "|" not in payload:
+                return "Use research finding <id> | <finding>"
+            research_id, finding = map(str.strip, payload.split("|", 1))
+            return str(self.research.add_finding(research_id, finding))
+
+        if lower.startswith("plan "):
+            objective = text[5:].strip()
+            return self.planner.create_plan(objective)
+
+        if lower == "help":
+            return (
+                "Commands:\n"
+                "remember <text>\n"
+                "memories\n"
+                "task <title>\n"
+                "tasks\n"
+                "execute <title>\n"
+                "run <task_id>\n"
+                "verify\n"
+                "approve <task_id>\n"
+                "reject <task_id>\n"
+                "plan <objective>\n"
+                "tools\n"
+                "tool <name>\n"
+                "confirm <name>\n"
+                "exit"
+            )
+
+        return self.brain.think(text)
+
+
+def main():
+    astra = ASTRA()
+
+    while True:
+        try:
+            message = input("\nYou: ").strip()
+
+            if message.lower() == "exit":
+                print("ASTRA: Session ended.")
+                break
+
+            if not message:
+                continue
+
+            print("\nASTRA:", astra.handle(message))
+
+        except KeyboardInterrupt:
+            print("\nASTRA: Session interrupted.")
+            break
+
+        except Exception as error:
+            print("ASTRA Error:", error)
+
+
+if __name__ == "__main__":
+    main()
+

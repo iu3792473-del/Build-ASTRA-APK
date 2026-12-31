@@ -1,0 +1,137 @@
+{
+  "id": "20261231_093647_935663",
+  "objective": "ASTRA public web search test",
+  "status": "created",
+  "created_at": "2026-12-31T09:36:47.935715",
+  "questions": [],
+  "hypotheses": [],
+  "findings": [
+    {
+      "id": 1,
+      "finding": "Search lead: Our Documentation | Python.org",
+      "evidence": [
+        {
+          "source_id": 1,
+          "details": "The official home of the Python Programming Language",
+          "recorded_at": "2026-12-31T09:36:48.834997"
+        }
+      ],
+      "status": "unverified",
+      "verification": {
+        "reviewed": false,
+        "reason": "Awaiting evidence review."
+      },
+      "recorded_at": "2026-12-31T09:36:48.833826"
+    },
+    {
+      "id": 2,
+      "finding": "Search lead: Python 3.15 documentation",
+      "evidence": [
+        {
+          "source_id": 2,
+          "details": "Welcome! This is the official documentation for Python 3.15.3. Documentation sections: What's new in Python 3.15? Or all \"What's new\" documents since Python 2.0 Tutorial Start here: a tour of Python's syntax and features Built-ins reference Built-in functions and classes Library reference Standard library modules Language reference Syntax and ...",
+          "recorded_at": "2026-12-31T09:36:48.838085"
+        }
+      ],
+      "status": "unverified",
+      "verification": {
+        "reviewed": false,
+        "reason": "Awaiting evidence review."
+      },
+      "recorded_at": "2026-12-31T09:36:48.837157"
+    },
+    {
+      "id": 3,
+      "finding": "Search lead: Welcome to Python.org",
+      "evidence": [
+        {
+          "source_id": 3,
+          "details": "Docs Documentation for Python's standard library, along with tutorials and guides, are available online. docs.python.org",
+          "recorded_at": "2026-12-31T09:36:48.841216"
+        }
+      ],
+      "status": "unverified",
+      "verification": {
+        "reviewed": false,
+        "reason": "Awaiting evidence review."
+      },
+      "recorded_at": "2026-12-31T09:36:48.840089"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "source": "https://www.python.org/doc/",
+      "description": "The official home of the Python Programming Language",
+      "source_type": "web_search_result",
+      "reliability": "unassessed",
+      "assessment_status": "unassessed",
+      "recorded_at": "2026-12-31T09:36:48.832140"
+    },
+    {
+      "id": 2,
+      "source": "https://docs.python.org/",
+      "description": "Welcome! This is the official documentation for Python 3.15.3. Documentation sections: What's new in Python 3.15? Or all \"What's new\" documents since Python 2.0 Tutorial Start here: a tour of Python's syntax and features Built-ins reference Built-in functions and classes Library reference Standard library modules Language reference Syntax and ...",
+      "source_type": "web_search_result",
+      "reliability": "unassessed",
+      "assessment_status": "unassessed",
+      "recorded_at": "2026-12-31T09:36:48.836171"
+    },
+    {
+      "id": 3,
+      "source": "https://www.python.org/",
+      "description": "Docs Documentation for Python's standard library, along with tutorials and guides, are available online. docs.python.org",
+      "source_type": "web_search_result",
+      "reliability": "unassessed",
+      "assessment_status": "unassessed",
+      "recorded_at": "2026-12-31T09:36:48.838988"
+    }
+  ],
+  "activity_log": [
+    {
+      "action": "source_added",
+      "details": "https://www.python.org/doc/",
+      "timestamp": "2026-12-31T09:36:48.832182"
+    },
+    {
+      "action": "finding_added",
+      "details": "Search lead: Our Documentation | Python.org",
+      "timestamp": "2026-12-31T09:36:48.833855"
+    },
+    {
+      "action": "evidence_added",
+      "details": "Finding 1",
+      "timestamp": "2026-12-31T09:36:48.835025"
+    },
+    {
+      "action": "source_added",
+      "details": "https://docs.python.org/",
+      "timestamp": "2026-12-31T09:36:48.836193"
+    },
+    {
+      "action": "finding_added",
+      "details": "Search lead: Python 3.15 documentation",
+      "timestamp": "2026-12-31T09:36:48.837174"
+    },
+    {
+      "action": "evidence_added",
+      "details": "Finding 2",
+      "timestamp": "2026-12-31T09:36:48.838103"
+    },
+    {
+      "action": "source_added",
+      "details": "https://www.python.org/",
+      "timestamp": "2026-12-31T09:36:48.839004"
+    },
+    {
+      "action": "finding_added",
+      "details": "Search lead: Welcome to Python.org",
+      "timestamp": "2026-12-31T09:36:48.840106"
+    },
+    {
+      "action": "evidence_added",
+      "details": "Finding 3",
+      "timestamp": "2026-12-31T09:36:48.841233"
+    }
+  ]
+}

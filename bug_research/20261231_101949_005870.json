@@ -1,0 +1,10 @@
+{
+  "objective": "Inventory system: Analyze item count consistency and transaction state transitions in an authorized test environment.",
+  "created": "2026-12-31T10:19:49.005749",
+  "status": "unverified_candidates",
+  "passes": [
+    "Model timed out.",
+    "Model timed out.",
+    "Model timed out."
+  ]
+}

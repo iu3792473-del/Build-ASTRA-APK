@@ -1,0 +1,78 @@
+{
+  "id": "20261231_005842_296945",
+  "objective": "ASTRA discovery engine test",
+  "status": "created",
+  "created_at": "2026-12-31T00:58:42.297089",
+  "questions": [
+    {
+      "question": "Can evidence support this research claim?",
+      "status": "open",
+      "created_at": "2026-12-31T00:59:03.534842"
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "Evidence can support the research claim",
+      "status": "untested",
+      "evidence_ids": [],
+      "created_at": "2026-12-31T00:59:13.279523"
+    }
+  ],
+  "findings": [
+    {
+      "id": 1,
+      "finding": "Evidence tracking integration works",
+      "evidence": [
+        {
+          "source_id": 1,
+          "details": "Synthetic test evidence: source record successfully linked to finding for integration testing.",
+          "recorded_at": "2026-12-31T01:18:13.477791"
+        }
+      ],
+      "status": "unverified",
+      "verification": {
+        "reviewed": false,
+        "reason": "Awaiting evidence review."
+      },
+      "recorded_at": "2026-12-31T00:59:36.523307"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "source": "Local Test Source",
+      "description": "Synthetic test evidence",
+      "source_type": "test",
+      "reliability": "unassessed",
+      "assessment_status": "unassessed",
+      "recorded_at": "2026-12-31T00:59:28.240094"
+    }
+  ],
+  "activity_log": [
+    {
+      "action": "question_added",
+      "details": "Can evidence support this research claim?",
+      "timestamp": "2026-12-31T00:59:03.534862"
+    },
+    {
+      "action": "hypothesis_added",
+      "details": "Evidence can support the research claim",
+      "timestamp": "2026-12-31T00:59:13.279546"
+    },
+    {
+      "action": "source_added",
+      "details": "Local Test Source",
+      "timestamp": "2026-12-31T00:59:28.240118"
+    },
+    {
+      "action": "finding_added",
+      "details": "Evidence tracking integration works",
+      "timestamp": "2026-12-31T00:59:36.523328"
+    },
+    {
+      "action": "evidence_added",
+      "details": "Finding 1",
+      "timestamp": "2026-12-31T01:18:13.477815"
+    }
+  ]
+}
