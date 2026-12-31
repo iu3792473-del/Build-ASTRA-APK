@@ -31,7 +31,7 @@ jobs:
           echo "ANDROIDMINAPI=24" >> $GITHUB_ENV
 
       - name: Install buildozer and Cython
-        run: pip install --upgrade buildozer cython
+        run: pip install buildozer==1.5.0 cython==0.29.36
 
       - name: Build APK (debug)
         run: buildozer -v android debug
