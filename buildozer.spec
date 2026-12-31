@@ -15,9 +15,8 @@ log_level = 2
 
 [android]
 android.permissions = INTERNET
-android.api = 33
+android.api = 31
 android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a
-android.build_tools = 30.0.3
 android.accept_sdk_license = True
