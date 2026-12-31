@@ -23,6 +23,9 @@ jobs:
             autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
             cmake libffi-dev libssl-dev
 
+      - name: Point to runner Android SDK
+        run: echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+
       - name: Install buildozer and Cython
         run: pip install --upgrade buildozer cython
 
