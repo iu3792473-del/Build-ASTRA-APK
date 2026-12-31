@@ -11,15 +11,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build with buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          command: buildozer android debug
-          buildozer_version: stable
+          python-version: "3.10"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y -q \
+            git zip unzip openjdk-17-jdk python3-pip autoconf libtool \
+            pkg-config zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev \
+            automake
+
+      - name: Install buildozer
+        run: |
+          pip3 install --user Cython==0.29.36
+          pip3 install --user buildozer
+
+      - name: Build with buildozer (verbose)
+        run: |
+          yes | ~/.local/bin/buildozer android debug 2>&1 | tee build_log.txt
+
+      - name: Upload build log (always, even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build_log.txt
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: astra-apk
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
