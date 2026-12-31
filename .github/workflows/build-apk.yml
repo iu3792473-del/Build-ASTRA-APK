@@ -29,14 +29,9 @@ jobs:
           echo "ANDROIDNDK=/usr/local/lib/android/sdk/ndk/27.3.13750724" >> $GITHUB_ENV
           echo "ANDROIDAPI=33" >> $GITHUB_ENV
           echo "ANDROIDMINAPI=24" >> $GITHUB_ENV
-          AIDL_DIR=$(dirname $(find /usr/local/lib/android/sdk/build-tools -name "aidl" | sort -V | tail -1))
-          if [ -z "$AIDL_DIR" ]; then
-            echo "aidl not found in existing build-tools, installing via sdkmanager..."
-            yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "build-tools;33.0.2" || true
-            AIDL_DIR=$(dirname $(find /usr/local/lib/android/sdk/build-tools -name "aidl" | sort -V | tail -1))
-          fi
-          echo "aidl found at: $AIDL_DIR"
-          echo "$AIDL_DIR" >> $GITHUB_PATH
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "build-tools;30.0.3" "platforms;android-33"
+          echo "/usr/local/lib/android/sdk/build-tools/30.0.3" >> $GITHUB_PATH
+          ls -la /usr/local/lib/android/sdk/build-tools/30.0.3/aidl
 
       - name: Install buildozer and Cython
         run: pip install buildozer==1.5.0 cython==0.29.36
