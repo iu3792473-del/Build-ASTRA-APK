@@ -6,6 +6,8 @@ source.dir = .
 source.include_exts = py
 version = 0.1
 requirements = python3,kivy
+p4a.branch = master
+p4a.bootstrap = sdl2
 
 orientation = portrait
 fullscreen = 0
