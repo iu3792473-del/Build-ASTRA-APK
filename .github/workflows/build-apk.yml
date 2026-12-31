@@ -34,6 +34,10 @@ jobs:
         run: |
           yes | ~/.local/bin/buildozer android debug 2>&1 | tee build_log.txt
 
+      - name: Find any APK files anywhere
+        if: always()
+        run: find / -name "*.apk" 2>/dev/null || echo "No APK files found anywhere"
+
       - name: Upload build log (always, even on failure)
         if: always()
         uses: actions/upload-artifact@v4
