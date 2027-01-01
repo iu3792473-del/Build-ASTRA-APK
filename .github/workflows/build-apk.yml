@@ -20,9 +20,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y -q \
-            git zip unzip openjdk-17-jdk python3-pip autoconf libtool \
-            pkg-config zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev \
-            automake
+            git zip unzip openjdk-17-jdk python3-pip \
+            autoconf automake libtool m4 pkg-config \
+            zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev \
+            build-essential
+
+      - name: Verify autotools versions
+        run: |
+          autoconf --version
+          automake --version
+          libtool --version || libtoolize --version
 
       - name: Install buildozer
         run: |
