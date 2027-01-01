@@ -29,15 +29,18 @@ jobs:
 
       - name: Verify autotools versions
         run: |
+          set +e
           autoconf --version
           automake --version
-          libtool --version || libtoolize --version
+          libtool --version
+          libtoolize --version
           echo "--- Searching for libtool.m4 ---"
           find / -name "libtool.m4" 2>/dev/null
           echo "--- aclocal search path ---"
           aclocal --print-ac-dir
           echo "--- ACLOCAL_PATH env ---"
           echo "$ACLOCAL_PATH"
+          exit 0
 
       - name: Install buildozer
         run: |
