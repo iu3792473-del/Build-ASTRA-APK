@@ -21,9 +21,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y -q \
             git zip unzip openjdk-17-jdk python3-pip \
-            autoconf automake libtool m4 pkg-config \
+            autoconf automake libtool libtool-bin m4 pkg-config \
             zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev \
             build-essential
+          echo "ACLOCAL_PATH=/usr/share/aclocal" >> $GITHUB_ENV
+          sudo ldconfig
 
       - name: Verify autotools versions
         run: |
